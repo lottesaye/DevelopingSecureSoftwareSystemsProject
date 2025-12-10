@@ -1,0 +1,713 @@
+cauth-container  | BouncyCastle provider added
+cauth-container  | Loading keystore: ./keystore.p12
+cauth-container  | TLS Server started on port 8443
+cauth-container  | Client connected: /172.20.0.11:46134
+cauth-container  | Received JSON: {
+ho-container     | Waiting for CAuth and SP to start...
+sp-container     | Waiting for CAuth to start...
+sp-container     | 
+sp-container     | === Service Provider Starting ===
+sp-container     | No existing certificate found, enrolling with CAuth...
+sp-container     | Step 1: Generating RSA key pair...
+ho-container     | 
+ho-container     | === Home Owner Starting ===
+ho-container     | No existing certificate found, enrolling with CAuth...
+ho-container     | Step 1: Generating RSA key pair...
+ho-container     | Key pair generated successfully
+ho-container     | 
+cauth-container  |   "csr": "MIICrTCCAZUCAQAwaDEmMCQGA1UEAwwdU2VydmljZVByb3ZpZGVyLTE3NjU0MDY5NjkwMDQxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMRgwFgYDVQQLDA9TZXJ2aWNlUHJvdmlkZXIxCzAJBgNVBAYTAkJFMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAhWepIlHpydoI1lI3gUN7VtZ5U4pa+tQZvPoMU9rwTgyQne4HfgO6HAoJyxNhfU2x/CIRmmCc+4yGuFvx+NRD6oJ4gES3HfNppVx5+DNhnLWOxywNfzuoUBbiM+YfGHKx0UNduGTkrO2JWZ3MeFBId+6hcXFWOUN07+2WAkujKCyWkZqpbQzXtzF17v5EHZJEJrs/xwJA0ZdvtCFsBmPA9Mo1kqF/s2ypUyZCw01Ff34AddM1HxKcGXNwXO/fUeRMd3brBGR1xgqnnlgIuZbCvGSZqphiYBKEsCsv5vdwZWAOWZLXe5cnVNbSojKy5HmYWeOmiPO7GeKowQUa24iZiQIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAAbXjfpCmmQuHQ7ssncHY5cIhojMbcxtyoIc0PFn5sK/rjMvuYdGbukBT15jjDQL3/myeFthuEEVvYGq+B0UukiYjhAqOa2Tnk8a9sLaAumGZxZOCK8iiiraFi4yOZQD+t+XkWFoFDWQvGrMDY57C2QeA4vVbmcgpk9QPxq7zOaljzOlto5avqM3Py/ONBDp/6ao7luo88lRQ102LdJ6QkhcTsYLpiY3Gm5UN2VtzCHG3NBhI2NOQc3bfQagm09H+UVoO1KNNEClPlWdCdSABbwRdYtKyzo8jLimgtb8OfAv4iCeo+zRVJ93zlT+OSKL3rJhjp3cial5zuX2e85I640=",
+cauth-container  |   "method": "signCSR"
+cauth-container  | }
+cauth-container  | signCSR method invoked
+cauth-container  | Client disconnected
+co-container     | Waiting for all services to start...
+co-container     | 
+co-container     | === Car Owner Starting ===
+co-container     | No existing certificate found, enrolling with CAuth...
+co-container     | Step 1: Generating RSA key pair...
+co-container     | Key pair generated successfully
+co-container     | 
+co-container     | Step 2: Creating Certificate Signing Request (CSR)...
+co-container     | CSR created successfully
+co-container     | 
+co-container     | Step 3: Connecting to CAuth server...
+co-container     | Connected to CAuth at 172.20.0.10:8443
+cauth-container  | Client connected: /172.20.0.12:47926
+cauth-container  | Received JSON: {
+cauth-container  |   "csr": "MIICrzCCAZcCAQAwajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGgADANBgkqhkiG9w0BAQsFAAOCAQEAqWcO/Ovb8/+EJfhh3UGayVh5sIaOhswQrHZPqqniShcnY1KYwQ0uJn5+yne3yr8fQZBGjy9g7sM+GuzkpniBhhNRokaCG6eS2TwA1VGH4PvkDHKNGQC9GWDkYtgGHOGC+zs6y1ML1TLgYKnH8vcfsSlb3RhU74zcCkQCLceTJTmY73r8iJFki8QN3bxlEzQArFSJwDqdRR6M/ENwkjAqODqbzsN5lUuPUReFHQLYm9j5Ph2otlCBHY2qI7kHhn9SA3Bp7aGqVDsdrs5g6hfYsZwlItbqfEUsHVT5z/mkmhxgvGqcYShdT3hl9Adh6aD7E1/ubDN+UxmXOUGW40H9OQ==",
+cauth-container  |   "method": "signCSR"
+ho-container     | Step 2: Creating Certificate Signing Request (CSR)...
+ho-container     | CSR created successfully
+ho-container     | 
+ho-container     | Step 3: Connecting to CAuth server...
+ho-container     | Connected to CAuth at 172.20.0.10:8443
+ho-container     | Sending CSR to CAuth...
+ho-container     | Received response from CAuth
+ho-container     | Certificate received from CAuth
+ho-container     | 
+ho-container     | Step 4: Storing certificate and private key...
+ho-container     | Storing end-entity certificate only
+ho-container     |   Subject: C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428
+ho-container     | Certificate stored in ./ho_keystore.p12
+ho-container     | Credentials stored in ./ho_keystore.p12
+ho-container     | 
+ho-container     | === Certificate Ready ===
+ho-container     | Subject: C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428
+ho-container     | Valid from: Wed Dec 10 22:49:33 UTC 2025
+ho-container     | Valid until: Sat Dec 08 22:49:33 UTC 2035
+sp-container     | Key pair generated successfully
+sp-container     | 
+sp-container     | Step 2: Creating Certificate Signing Request (CSR)...
+co-container     | Sending CSR to CAuth...
+co-container     | Received response from CAuth
+co-container     | Certificate received from CAuth
+co-container     | 
+co-container     | Step 4: Storing certificate and private key...
+co-container     | Storing end-entity certificate only
+co-container     |   Subject: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+co-container     | Certificate stored in ./co_keystore.p12
+ho-container     | Issuer: C=BE,O=Private Parking,CN=172.20.0.10
+ho-container     | SP registry response: {"status":"success"}
+co-container     | Credentials stored in ./co_keystore.p12
+co-container     | 
+co-container     | === Certificate Ready ===
+co-container     | Subject: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+co-container     | Valid from: Wed Dec 10 22:49:37 UTC 2025
+co-container     | Valid until: Sat Dec 08 22:49:37 UTC 2035
+co-container     | Issuer: C=BE,O=Private Parking,CN=172.20.0.10
+co-container     | 
+ho-container     | 
+ho-container     | === Starting HO Server ===
+sp-container     | CSR created successfully
+sp-container     | 
+sp-container     | Step 3: Connecting to CAuth server...
+sp-container     | Connected to CAuth at 172.20.0.10:8443
+sp-container     | Sending CSR to CAuth...
+sp-container     | Received response from CAuth
+co-container     | === Starting Test Scenarios ===
+co-container     | 
+co-container     | >>> SCENARIO 1: Legitimate parking reservation (POSITIVE) <<<
+co-container     | Step 1: Requesting tokens from SP...
+co-container     | ✓ Received hash chain with 3 tokens
+co-container     | ✓ Received hash chain with tokens
+co-container     | 
+sp-container     | Received CAUTH certificate from CAuth.
+sp-container     | Certificate signed by CAuth!
+sp-container     | Certificate received from CAuth
+sp-container     | 
+sp-container     | Step 4: Storing certificate and private key...
+sp-container     | Storing end-entity certificate only
+sp-container     |   Subject: C=BE,OU=ServiceProvider,O=Parking System,CN=ServiceProvider-1765406969004
+sp-container     | Certificate stored in ./sp_keystore.p12
+sp-container     | Credentials stored in ./sp_keystore.p12
+ho-container     | HO Server started on port 8445
+ho-container     | Available parking spots: 5
+ho-container     | Waiting for Car Owners...
+ho-container     | 
+ho-container     | === Inbound Connection ===
+cauth-container  | }
+cauth-container  | signCSR method invoked
+cauth-container  | Client disconnected
+cauth-container  | Client connected: /172.20.0.13:57168
+cauth-container  | Received JSON: {
+cauth-container  |   "csr": "MIICrTCCAZUCAQAwaDEfMB0GA1UEAwwWQ2FyT3duZXItMTc2NTQwNjk3Njc5ODEXMBUGA1UECgwOUGFya2luZyBTeXN0ZW0xHzAdBgNVBAsMFkxpY2Vuc2VQbGF0ZS0xLUFCQy0xMjMxCzAJBgNVBAYTAkJFMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAweb135DyDFPavdvHEQPxgjG9WxEwyRSrh1TxO/l5VFTB+idFGtBnZ/mJBQ1Eu6rU+lGU4U/eRZzJuollTs6H1rfCbi/W9kwJnrsYGxbtOH+EzL3GwQlnwvMC4fygaCpebxnmgywcxfM82SCFUHmhBbdRi8VTmm6SQYzfUrwULGhj7ku1psuzL/7q57Qt66GIBVeVb59g8U5W+II/xgkKcd+47cxLhEhruJQ3WMyaQt3fJY/v5iev4mI3e02HK5oglreNuI1/7CExTz/mvOsHp62wK70VLC1N6k7s7JHPlayOR5kmneg0s8BHQUlWwC31bbuMvcIwMaE1sWXIIy12wQIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAJSnHof8IFk7pFBwkiVEdf2encMeripeqMqXohEfifTV5v0GvU+BD9CT1Js+ttwyPyizFbnWfgBUDqaiX5JkiOt9Ue9cmJuEahX1s0Ib/7mutddSh8v4S5oDDalFRixeaHmpDyLRHL9ER3kniZ4ilw9nHnOUUEZJ0ngRVFqELktpZ5xYwCMrGTChGp5w6L3x0SszyV8kDiGYypnf1zPSV8CbqgHOu+V7cQyjcikHkB//zQuBMQW3/u8KikFHrhJ366KjYatG/zhXZSHYduuHCJ7J042yGqi2ExelJe7r/BNu9oo/FF/LomACiCPTOvLWlVVP4qY2FYl+K2f38374IMA=",
+cauth-container  |   "method": "signCSR"
+sp-container     | 
+cauth-container  | }
+cauth-container  | signCSR method invoked
+cauth-container  | Client disconnected
+co-container     | Step 2: Listing available parking spots from HO...
+co-container     | ✓ Available spots: 5
+co-container     |   - A1: €5.0
+co-container     |   - B2: €10.0
+co-container     |   - A2: €5.0
+co-container     |   - VIP1: €20.0
+co-container     |   - B1: €10.0
+co-container     | 
+co-container     | Step 3: Reserving parking spot with valid token...
+co-container     | ✓ SCENARIO 1 PASSED: Successfully reserved spot A1
+sp-container     | === Certificate Ready ===
+sp-container     | Subject: C=BE,OU=ServiceProvider,O=Parking System,CN=ServiceProvider-1765406969004
+sp-container     | Valid from: Wed Dec 10 22:49:29 UTC 2025
+sp-container     | Valid until: Sat Dec 08 22:49:29 UTC 2035
+sp-container     | Issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | 
+sp-container     | === Starting SP Server ===
+sp-container     | SP Server started on port 8444
+co-container     | 
+ho-container     | 
+ho-container     | === CarOwner-1765406976798 Connected ===
+ho-container     | Client address: /172.20.0.13:56320
+ho-container     | Client certificate: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+ho-container     | 
+ho-container     | Received from CarOwner-1765406976798: {
+ho-container     |   "method": "reserveSpot",
+ho-container     |   "spotId": "A1",
+ho-container     |   "token": {
+ho-container     |     "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+co-container     | >>> SCENARIO 2: Attempt to reuse spent token (NEGATIVE) <<<
+sp-container     | Waiting for inbound connections...
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === HomeOwner-1765406972428 Connected ===
+sp-container     | Client address: /172.20.0.12:38608
+sp-container     | Client certificate: C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428
+co-container     | Attempting to spend the same tokens again...
+co-container     | ✗ HO rejected reservation: Spot already reserved
+co-container     | ✓ SCENARIO 2 PASSED: Double-spend correctly rejected
+co-container     | 
+co-container     | >>> SCENARIO 3: Attempt to use tampered token (NEGATIVE) <<<
+co-container     | Tampering with a valid hash chain...
+co-container     | ✗ HO rejected reservation: Invalid or already spent token
+ho-container     |     "x": 3,
+ho-container     |     "y": 1,
+ho-container     |     "remainingZ": 3,
+ho-container     |     "spendTokens": [{
+ho-container     |       "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from HomeOwner-1765406972428: {
+sp-container     |   "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |   "method": "registerAvailability",
+sp-container     |   "port": 8445,
+sp-container     |   "host": "172.20.0.12",
+sp-container     |   "spots": [
+sp-container     |     {
+sp-container     |       "price": 5,
+sp-container     |       "id": "A1"
+sp-container     |     },
+ho-container     |       "index": 3,
+ho-container     |       "hashValue": "RRiwN0fD2DsuTEfbBy0y4yOS3Rcr1CvSeS7eYnQC+WA="
+ho-container     |     }],
+sp-container     |     {
+sp-container     |       "price": 10,
+sp-container     |       "id": "B2"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "price": 5,
+sp-container     |       "id": "A2"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "price": 20,
+sp-container     |       "id": "VIP1"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "price": 10,
+sp-container     |       "id": "B1"
+sp-container     |     }
+sp-container     |   ],
+co-container     | ✓ SCENARIO 3 PASSED: Tampered token correctly rejected
+co-container     | 
+co-container     | >>> SCENARIO 4: Attempt to use forged token (NEGATIVE) <<<
+co-container     | Creating completely forged hash chain...
+co-container     | ✗ HO rejected reservation: Invalid or already spent token
+sp-container     |   "location": "Campus-BlueLot",
+sp-container     |   "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w=="
+sp-container     | }
+sp-container     | Registered availability for HO C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428
+sp-container     | Sent response: {"status": "success"}
+sp-container     | 
+sp-container     | HomeOwner-1765406972428 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+co-container     | ✓ SCENARIO 4 PASSED: Forged chain correctly rejected
+co-container     | 
+co-container     | === All Scenarios Complete ===
+ho-container     |     "signatureOnHx": "Zt6lWElQdhLQ8i9jFFAcf4z/KXbe+p6KTgt+Yxltib3wj4f8zinQkwLL+rJItQh7SYjGdrddXq3F55pdobHI6E/vp0M0Uhbij8zJ5iW2nGLGKhrl1a3X9fQmmxB+l4ysG3yzcWTUSfh+K0nhCFlRVbJXL8h5BFMkas0g7uXPvbRBXnzt5myARbFNHqJqjVo9NdyhfOu4565lTdIJYe3RT+3NRRFLH89IpdUoqrdA1wqCGHgAlSCL53w9/QXAcBwBT5eTICs7LW/1MKN6+cyD8eYCXpdxOn9w6YdqHf6XKRKSE0+DMtexJT/WO57UiEQbOEE/DVyBUUGxsKdd5l/Baw=="
+ho-container     |   }
+sp-container     | === CarOwner-1765406976798 Connected ===
+sp-container     | Client address: /172.20.0.13:53106
+sp-container     | Client certificate: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+ho-container     | }
+ho-container     | ✓ Local hash chain verification passed
+ho-container     | ✓ SP verified token - double-spend check passed
+ho-container     | ✓ Token verified, spot A1 reserved for CarOwner-1765406976798
+ho-container     | Sent response: {
+ho-container     |   "ackPayload": "A1|CarOwner-1765406976798|1765406978527",
+ho-container     |   "message": "Spot A1 reserved successfully",
+ho-container     |   "ackSignature": "WVQ8I6+bxcA6U9mqPRXzIledJRzd1lno9zN0I4MEaGBbRzljqe9ot4oOPnDA49Ee/vpYsWaLaFLsD275so1EkEkvLKNW3TH4YL2oMzmPNcn+V6aas+MGVxoGolWpWYRzQSojl/ucIhULJ8mKU2Zwcqmt2AtG0PZDjuQYcYuijwFlq0UAtIr0hAfbrv7h9YMeWwVOXZDWQiyZLIy2E5Mk5IVrciRx9g/TzrfoyJjUE8oJxXJFtyWD18CSKkrCHYDk/FhvgZLS5+f9UUGZffxBspQkWwAKWdW9sqtt1/pXzgWC+gBIwLpJvpFmrji5k6FE9sQVJ+QMC866f/v+Flaoeg==",
+ho-container     |   "status": "success"
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765406976798 disconnected
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+ho-container     | === CarOwner-1765406976798 Connected ===
+ho-container     | Client address: /172.20.0.13:56336
+ho-container     | Client certificate: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+ho-container     | 
+ho-container     | Received from CarOwner-1765406976798: {
+ho-container     |   "method": "reserveSpot",
+ho-container     |   "spotId": "A1",
+ho-container     |   "token": {
+sp-container     | Received from CarOwner-1765406976798: {
+sp-container     |   "method": "requestTokens",
+sp-container     |   "count": 3
+sp-container     | }
+sp-container     | Generated hash chain with 3 tokens
+sp-container     | Sent response: {
+sp-container     |   "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+sp-container     |   "spCertificate": "MIIERzCCAi+gAwIBAgIIRNIHYmiIeeAwDQYJKoZIhvcNAQELBQAwPTEUMBIGA1UEAwwLMTcyLjIwLjAuMTAxGDAWBgNVBAoMD1ByaXZhdGUgUGFya2luZzELMAkGA1UEBhMCQkUwHhcNMjUxMjEwMjI0OTI5WhcNMzUxMjA4MjI0OTI5WjBoMSYwJAYDVQQDDB1TZXJ2aWNlUHJvdmlkZXItMTc2NTQwNjk2OTAwNDEXMBUGA1UECgwOUGFya2luZyBTeXN0ZW0xGDAWBgNVBAsMD1NlcnZpY2VQcm92aWRlcjELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCFZ6kiUenJ2gjWUjeBQ3tW1nlTilr61Bm8+gxT2vBODJCd7gd+A7ocCgnLE2F9TbH8IhGaYJz7jIa4W/H41EPqgniARLcd82mlXHn4M2GctY7HLA1/O6hQFuIz5h8YcrHRQ124ZOSs7YlZncx4UEh37qFxcVY5Q3Tv7ZYCS6MoLJaRmqltDNe3MXXu/kQdkkQmuz/HAkDRl2+0IWwGY8D0yjWSoX+zbKlTJkLDTUV/fgB10zUfEpwZc3Bc799R5Ex3dusEZHXGCqeeWAi5lsK8ZJmqmGJgEoSwKy/m93BlYA5Zktd7lydU1tKiMrLkeZhZ46aI87sZ4qjBBRrbiJmJAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQB+DHpwx/Yp+IbvyWlwZmvqBsNKQiwhnqGFbLASxDW6V/NQOL/8HeHQxiEb14JR2GT5fYf3S2R/iTiX5VO0HXntplNsNJIz8BxLHRe+zAuxRlGutV60pAyabgLrb6SCnE/0j6b9+tAwGUv7rGCuhzwIyReqWVVXrKthcHkmpNUZRzY9OBblE6jejhXh+A8j6caD3TTWqXkqzACOtkBrLhhPNlRqbdE6QXjx/avej3ej7epHOmavj86hRB3WvFj5sNdaZhz/U0oAPQEouGPkNlisVv9sxubkJ2WB4W9gnvU9ytP+l27a/qBJ8Y0QIhxZL2AxpJ/9rMktoQh5XLPTKEvY6lzwOwF4Zd5V0MOUFnqCtSf/INAdzrJsFA1cE+nCerQskt8yJsHt8Aj5PK+ZuS9ifqxJD3oMFZM5Tcyb4/zaKT3XDWX1mk29VbbXdagUsuUNCDEKfaoTXC/OwH0Qe/7Dfe3OKuGSgto95qrupTjNmvVR6+eVA9eJNNP2Guuw5XUci8FUP0Au9NG8HDc04jZpT1jUwPMPJDXXMl5gh88dxrDkW7y/Dw3JQ7X72JBVo7O0rOwJk+5fhBmsgxs6tDeju40gTBNe20IY4bxTL0VKf/aijqS73R2B2iMzMVvZ0+3bb6E/GE3J+MM4QZ21Txx/rGO73ZRGCYKJxXSqely7pQ==",
+sp-container     |   "x": 3,
+sp-container     |   "tokens": [
+sp-container     |     {
+ho-container     |     "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+ho-container     |     "x": 3,
+ho-container     |     "y": 1,
+ho-container     |     "remainingZ": 2,
+ho-container     |     "spendTokens": [{
+ho-container     |       "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+ho-container     |       "index": 2,
+ho-container     |       "hashValue": "Voy8uyiWG6Q4AsUTvQvwUmHNu7P6x03ySNWHT+eX0eE="
+ho-container     |     }],
+ho-container     |     "signatureOnHx": "Zt6lWElQdhLQ8i9jFFAcf4z/KXbe+p6KTgt+Yxltib3wj4f8zinQkwLL+rJItQh7SYjGdrddXq3F55pdobHI6E/vp0M0Uhbij8zJ5iW2nGLGKhrl1a3X9fQmmxB+l4ysG3yzcWTUSfh+K0nhCFlRVbJXL8h5BFMkas0g7uXPvbRBXnzt5myARbFNHqJqjVo9NdyhfOu4565lTdIJYe3RT+3NRRFLH89IpdUoqrdA1wqCGHgAlSCL53w9/QXAcBwBT5eTICs7LW/1MKN6+cyD8eYCXpdxOn9w6YdqHf6XKRKSE0+DMtexJT/WO57UiEQbOEE/DVyBUUGxsKdd5l/Baw=="
+ho-container     |   }
+ho-container     | }
+ho-container     | Sent response: {
+ho-container     |   "message": "Spot already reserved",
+ho-container     |   "status": "error"
+ho-container     | }
+ho-container     | 
+sp-container     |       "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+sp-container     |       "index": 1,
+sp-container     |       "hashValue": "dt5oOiwgC5w5GRmim5g+9+41CAWVWYybm5eWepVzpSE="
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+sp-container     |       "index": 2,
+sp-container     |       "hashValue": "Voy8uyiWG6Q4AsUTvQvwUmHNu7P6x03ySNWHT+eX0eE="
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+sp-container     |       "index": 3,
+sp-container     |       "hashValue": "RRiwN0fD2DsuTEfbBy0y4yOS3Rcr1CvSeS7eYnQC+WA="
+sp-container     |     }
+sp-container     |   ],
+sp-container     |   "status": "success",
+sp-container     |   "signatureOnHx": "Zt6lWElQdhLQ8i9jFFAcf4z/KXbe+p6KTgt+Yxltib3wj4f8zinQkwLL+rJItQh7SYjGdrddXq3F55pdobHI6E/vp0M0Uhbij8zJ5iW2nGLGKhrl1a3X9fQmmxB+l4ysG3yzcWTUSfh+K0nhCFlRVbJXL8h5BFMkas0g7uXPvbRBXnzt5myARbFNHqJqjVo9NdyhfOu4565lTdIJYe3RT+3NRRFLH89IpdUoqrdA1wqCGHgAlSCL53w9/QXAcBwBT5eTICs7LW/1MKN6+cyD8eYCXpdxOn9w6YdqHf6XKRKSE0+DMtexJT/WO57UiEQbOEE/DVyBUUGxsKdd5l/Baw=="
+sp-container     | }
+sp-container     | 
+sp-container     | CarOwner-1765406976798 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === CarOwner-1765406976798 Connected ===
+sp-container     | Client address: /172.20.0.13:53108
+sp-container     | Client certificate: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from CarOwner-1765406976798: {
+sp-container     |   "method": "listAvailableSpots",
+ho-container     | CarOwner-1765406976798 disconnected
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+ho-container     | === CarOwner-1765406976798 Connected ===
+ho-container     | Client address: /172.20.0.13:53478
+ho-container     | Client certificate: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+ho-container     | 
+ho-container     | Received from CarOwner-1765406976798: {
+ho-container     |   "method": "reserveSpot",
+ho-container     |   "spotId": "B2",
+ho-container     |   "token": {
+ho-container     |     "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+ho-container     |     "x": 3,
+ho-container     |     "y": 1,
+ho-container     |     "remainingZ": 2,
+ho-container     |     "spendTokens": [{
+ho-container     |       "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+ho-container     |       "index": 2,
+ho-container     |       "hashValue": "Voy8uyiWG6Q4AsUTvQvwUmHNu7P6x03ySNWHT+eX0eE="
+ho-container     |     }],
+ho-container     |     "signatureOnHx": "Zt6lWElQdhLQ8i9jFFAcf4z/KXbe+p6KTgt+Yxltib3wj4f8zinQkwLL+rJItQh7SYjGdrddXq3F55pdobHI6E/vp0M0Uhbij8zJ5iW2nGLGKhrl1a3X9fQmmxB+l4ysG3yzcWTUSfh+K0nhCFlRVbJXL8h5BFMkas0g7uXPvbRBXnzt5myARbFNHqJqjVo9NdyhfOu4565lTdIJYe3RT+3NRRFLH89IpdUoqrdA1wqCGHgAlSCL53w9/QXAcBwBT5eTICs7LW/1MKN6+cyD8eYCXpdxOn9w6YdqHf6XKRKSE0+DMtexJT/WO57UiEQbOEE/DVyBUUGxsKdd5l/Baw=="
+ho-container     |   }
+ho-container     | }
+ho-container     | ✓ Local hash chain verification passed
+ho-container     | ✗ Double-spend detected by SP
+ho-container     | ✗ Token verification failed for CarOwner-1765406976798
+ho-container     | Sent response: {
+ho-container     |   "ackPayload": "NOT_OK|B2|CarOwner-1765406976798|1765406983304",
+ho-container     |   "message": "Invalid or already spent token",
+ho-container     |   "ackSignature": "QnYA+RmeY5MX3A0lA0Wo7vu75pV2pSCLE2vVTII2D7HhxfHmK9OTKuC6ey74UsQ94PLP63oeGFRNKc4EAfxbtt+ILEU5w9Sf7gPm6EsD53ntTFHnLqj9mHRL73jASriMqH3oV9IklBEZaOUKckWbVKScA2GhqaRbOfxYzC7CtPFdo9ulBeIiaKtoCBar2VioaNJVQZG9QCKxufaLk3mSQfFR7P+5jWnLxhOsMjMPtCG4HggCusqmi+BzS4OGicUMKyjgqcm4PMcJuXwpwSzR74RM/Jle8K7kHrQYDLOYlGp0bYT6lRqpx9AT0wi5x857o2mNy73fV7LCe7GATHKw/g==",
+ho-container     |   "status": "error"
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765406976798 disconnected
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+ho-container     | === CarOwner-1765406976798 Connected ===
+ho-container     | Client address: /172.20.0.13:53486
+ho-container     | Client certificate: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+ho-container     | 
+ho-container     | Received from CarOwner-1765406976798: {
+ho-container     |   "method": "reserveSpot",
+ho-container     |   "spotId": "A2",
+ho-container     |   "token": {
+ho-container     |     "chainId": "c3fd53c5-63d5-4c25-98f6-d941bc372e04",
+ho-container     |     "x": 5,
+ho-container     |     "y": 1,
+ho-container     |     "remainingZ": 5,
+ho-container     |     "spendTokens": [],
+ho-container     |     "signatureOnHx": "Rk9SR0VEX1NJR05BVFVSRQ=="
+ho-container     |   }
+ho-container     | }
+ho-container     | ✓ Local hash chain verification passed
+ho-container     | ✗ Token verification failed: Unknown chain ID or chain not found
+ho-container     | ✗ Token verification failed for CarOwner-1765406976798
+ho-container     | Sent response: {
+ho-container     |   "ackPayload": "NOT_OK|A2|CarOwner-1765406976798|1765406985764",
+ho-container     |   "message": "Invalid or already spent token",
+sp-container     |   "location": "Campus"
+sp-container     | }
+ho-container     |   "ackSignature": "hYMD+nQ+XVeSHvSbJScW1q040T8qTb3zomaRjuzF8ty34CQWlMGQvu01mgI8s+11A9NrhAdhI2ZMkVSu805PaoGnY7Bzf7Vm34VbChB/Y1BwobebSFWYydisSENsESMCJIBaK+jLq/MigOSneN0wedusF6SPM9sRnkINXpMbtdLsHZjwP2KF9iK9eXDEp0e8rF/QnmemAAyHIL+Z5UZ6RQ/EgT4iRyvzQZ0UUEHg3TiUtGWxJoNoItr+uXVtYFO02uBVOpHBrCu1KtflKnTcXoRO1ILz3kv+ktgtXB4rKFXyQkIZwe2BrmTT9C54b/W+0W6xBDQ7JHzfjz4wcqSzgg==",
+ho-container     |   "status": "error"
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765406976798 disconnected
+sp-container     | Sent response: {
+sp-container     |   "spots": [
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 5,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "A1"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 10,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "B2"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 5,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "A2"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 20,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "VIP1"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 10,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "B1"
+sp-container     |     }
+sp-container     |   ],
+sp-container     |   "status": "success"
+sp-container     | }
+sp-container     | 
+sp-container     | CarOwner-1765406976798 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === HomeOwner-1765406972428 Connected ===
+sp-container     | Client address: /172.20.0.12:38610
+sp-container     | Client certificate: C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from HomeOwner-1765406972428: {
+sp-container     |   "method": "verifyToken",
+sp-container     |   "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+sp-container     |   "x": 3,
+sp-container     |   "y": 1,
+sp-container     |   "remainingZ": 3,
+sp-container     |   "spendTokens": [{
+sp-container     |     "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+sp-container     |     "index": 3,
+sp-container     |     "hashValue": "RRiwN0fD2DsuTEfbBy0y4yOS3Rcr1CvSeS7eYnQC+WA="
+sp-container     |   }],
+sp-container     |   "signatureOnHx": "Zt6lWElQdhLQ8i9jFFAcf4z/KXbe+p6KTgt+Yxltib3wj4f8zinQkwLL+rJItQh7SYjGdrddXq3F55pdobHI6E/vp0M0Uhbij8zJ5iW2nGLGKhrl1a3X9fQmmxB+l4ysG3yzcWTUSfh+K0nhCFlRVbJXL8h5BFMkas0g7uXPvbRBXnzt5myARbFNHqJqjVo9NdyhfOu4565lTdIJYe3RT+3NRRFLH89IpdUoqrdA1wqCGHgAlSCL53w9/QXAcBwBT5eTICs7LW/1MKN6+cyD8eYCXpdxOn9w6YdqHf6XKRKSE0+DMtexJT/WO57UiEQbOEE/DVyBUUGxsKdd5l/Baw=="
+sp-container     | }
+sp-container     | ✓ Token verification successful for chain 73c2f4eb-b47a-4442-a80d-6848ebf33c0e
+sp-container     | Sent response: {
+sp-container     |   "credited": 1,
+sp-container     |   "status": "valid"
+sp-container     | }
+sp-container     | 
+sp-container     | HomeOwner-1765406972428 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === CarOwner-1765406976798 Connected ===
+sp-container     | Client address: /172.20.0.13:53120
+sp-container     | Client certificate: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from CarOwner-1765406976798: {
+sp-container     |   "method": "listAvailableSpots",
+sp-container     |   "location": "Campus"
+sp-container     | }
+sp-container     | Sent response: {
+sp-container     |   "spots": [
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 5,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "A1"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 10,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "B2"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 5,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "A2"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 20,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "VIP1"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 10,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "B1"
+sp-container     |     }
+sp-container     |   ],
+sp-container     |   "status": "success"
+sp-container     | }
+sp-container     | 
+sp-container     | CarOwner-1765406976798 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === CarOwner-1765406976798 Connected ===
+sp-container     | Client address: /172.20.0.13:35420
+sp-container     | Client certificate: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from CarOwner-1765406976798: {
+sp-container     |   "method": "listAvailableSpots",
+sp-container     |   "location": "Campus"
+sp-container     | }
+sp-container     | Sent response: {
+sp-container     |   "spots": [
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 5,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "A1"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 10,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "B2"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 5,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "A2"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 20,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "VIP1"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 10,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "B1"
+sp-container     |     }
+sp-container     |   ],
+sp-container     |   "status": "success"
+sp-container     | }
+sp-container     | 
+sp-container     | CarOwner-1765406976798 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === HomeOwner-1765406972428 Connected ===
+sp-container     | Client address: /172.20.0.12:50476
+sp-container     | Client certificate: C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from HomeOwner-1765406972428: {
+sp-container     |   "method": "verifyToken",
+sp-container     |   "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+sp-container     |   "x": 3,
+sp-container     |   "y": 1,
+sp-container     |   "remainingZ": 2,
+sp-container     |   "spendTokens": [{
+sp-container     |     "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e",
+sp-container     |     "index": 2,
+sp-container     |     "hashValue": "Voy8uyiWG6Q4AsUTvQvwUmHNu7P6x03ySNWHT+eX0eE="
+sp-container     |   }],
+sp-container     |   "signatureOnHx": "Zt6lWElQdhLQ8i9jFFAcf4z/KXbe+p6KTgt+Yxltib3wj4f8zinQkwLL+rJItQh7SYjGdrddXq3F55pdobHI6E/vp0M0Uhbij8zJ5iW2nGLGKhrl1a3X9fQmmxB+l4ysG3yzcWTUSfh+K0nhCFlRVbJXL8h5BFMkas0g7uXPvbRBXnzt5myARbFNHqJqjVo9NdyhfOu4565lTdIJYe3RT+3NRRFLH89IpdUoqrdA1wqCGHgAlSCL53w9/QXAcBwBT5eTICs7LW/1MKN6+cyD8eYCXpdxOn9w6YdqHf6XKRKSE0+DMtexJT/WO57UiEQbOEE/DVyBUUGxsKdd5l/Baw=="
+sp-container     | }
+sp-container     | ✗ DOUBLE SPEND DETECTED: Chain 73c2f4eb-b47a-4442-a80d-6848ebf33c0e reused
+sp-container     | Sent response: {
+sp-container     |   "message": "Double spending detected",
+sp-container     |   "status": "doublespend"
+sp-container     | }
+sp-container     | 
+sp-container     | HomeOwner-1765406972428 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === CarOwner-1765406976798 Connected ===
+sp-container     | Client address: /172.20.0.13:35428
+sp-container     | Client certificate: C=BE,OU=LicensePlate-1-ABC-123,O=Parking System,CN=CarOwner-1765406976798
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from CarOwner-1765406976798: {
+sp-container     |   "method": "listAvailableSpots",
+sp-container     |   "location": "Campus"
+sp-container     | }
+sp-container     | Sent response: {
+sp-container     |   "spots": [
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 5,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "A1"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 10,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "B2"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 5,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "A2"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 20,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "VIP1"
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "hoId": "C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428",
+sp-container     |       "hoPort": 8445,
+sp-container     |       "price": 10,
+sp-container     |       "hoHost": "172.20.0.12",
+sp-container     |       "hoCertificate": "MIIESjCCAjKgAwIBAgIJAPXb/ikR0ogcMA0GCSqGSIb3DQEBCwUAMD0xFDASBgNVBAMMCzE3Mi4yMC4wLjEwMRgwFgYDVQQKDA9Qcml2YXRlIFBhcmtpbmcxCzAJBgNVBAYTAkJFMB4XDTI1MTIxMDIyNDkzM1oXDTM1MTIwODIyNDkzM1owajEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjU0MDY5NzI0MjgxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMSAwHgYDVQQLDBdMb2NhdGlvbi1DYW1wdXMtQmx1ZUxvdDELMAkGA1UEBhMCQkUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDMJhXb2nlA5N3Sx5ENqgVlPwGhdNdeiG2hIS5xBwGYeQFW/P7MIfSJdky1HYTUoXooCKq93X1GN7pzuO+KPY5KNhc2CnOzzD43R60YQRUOlpsC0wYxIkExqA710+uYZC7VPV5+JOTE/guKe7Q7F1E6h+/Zvh9PThALFikOwSJBta6d1KAPkDjfV+XwEzLZK1kplr+W9qt3BYFqkYASZaJh46zkQ30vFXSHdeYF9Oe/+NOtCngnj9FHhr39U0AD52rbxcwosij8ukEpEHI0sQ2UJBCXs/lNtI0SQaxPUBVJTTciDMWuK6pIZf64BikMbGARLkOrqYhXul92HqzQ6EwrAgMBAAGjIDAeMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgWgMA0GCSqGSIb3DQEBCwUAA4ICAQCEawtrqtkAl/D5gsU3KJr/GnHhWc5jM3JYtDpBGkN+2krf3uEIP/sxxvVVkcztZnxIAIg/8wjN00oES0ftRRynmpIpM/6UFi9gRAcZstfBBtAMUyvUdQfuUu4g9ApTjMZayN6MEyJ2Y7khJOM5/M/oLjxcPjV0e81hVIyNAqxrJkwKrtw45bWdMTmsHPdmm6VgqcXOWXdmyo0k6CW94zDaGczfnskfNBoReyytOCBy1vP3kWekwa8tIAqL1PZN2OLDYcvS038yuMLQxRBBiIUuG+H37T3XZvVakF+YtO1PY4hd3m7xSx2PWujEm3RA/jL9cLZ+akY6IOgZpY1opBDEGpT+Wj3ykjdiDSgHyPdXxURNBfrLmoBqPqe9/uu5ho/1lH5WD1lQMQZdjeWTcLayzY4xTho2av4GwK6G1p+tFjogmZtxrq4Z0lu6l8FyOLnjAHvRbtb5W1MVfDLHJaU/A/V8CpD2I1QhWd1EGY6vJae5a8u30/T8MvN3yQ8lrJ+PkLGUlhq3Zuww6soPxQcwf/OwYgtB5ydMKCDGjvbUwu/y3Oq/tSZxDDS74DCESST6oGYd3HuTUGP/6xezqMNURKSJq3ggzukraNuNQAtfosAYl16Mh22oBkxePKPdqQZf1ZZX28Tf7AaspqAOosWM4NnpUNiBsgB6QE9sPe8Q7w==",
+sp-container     |       "location": "Campus-BlueLot",
+sp-container     |       "id": "B1"
+sp-container     |     }
+sp-container     |   ],
+sp-container     |   "status": "success"
+sp-container     | }
+sp-container     | 
+sp-container     | CarOwner-1765406976798 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === HomeOwner-1765406972428 Connected ===
+sp-container     | Client address: /172.20.0.12:50484
+sp-container     | Client certificate: C=BE,OU=Location-Campus-BlueLot,O=Parking System,CN=HomeOwner-1765406972428
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from HomeOwner-1765406972428: {
+sp-container     |   "method": "verifyToken",
+sp-container     |   "chainId": "c3fd53c5-63d5-4c25-98f6-d941bc372e04",
+sp-container     |   "x": 5,
+sp-container     |   "y": 1,
+sp-container     |   "remainingZ": 5,
+sp-container     |   "spendTokens": [],
+sp-container     |   "signatureOnHx": "Rk9SR0VEX1NJR05BVFVSRQ=="
+sp-container     | }
+sp-container     | Sent response: {
+sp-container     |   "message": "Unknown chain ID or chain not found",
+sp-container     |   "status": "invalid"
+sp-container     | }
+sp-container     | 
+sp-container     | HomeOwner-1765406972428 disconnected

@@ -1,0 +1,555 @@
+cauth-container  | BouncyCastle provider added
+cauth-container  | Loading keystore: ./keystore.p12
+cauth-container  | TLS Server started on port 8443
+cauth-container  | Client connected: /172.20.0.11:59516
+cauth-container  | Received JSON: {
+cauth-container  |   "csr": "MIICkzCCAXsCAQAwTjEmMCQGA1UEAwwdU2VydmljZVByb3ZpZGVyLTE3NjUzOTkzMjE2MDAxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMQswCQYDVQQGEwJCRTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMCNw7zKIq8v74bAXzsammDJTLfZE1y8xOCG4KxHKTFjsR9y55qeh7Kqy/yHeQ87XIzgRt5hprBiaDcbd+clyUlnMyxEaobFL/ufDGQkwtGGA9C/wX5E8S4SJBcTTcUutWQ8FvMspoBJ/h1XchRKGZ0w1U23t1OlwKSjJC0FOSEadrVWJYzkUrf6nBnT1uqZmPQj3YadZ4FIAGqsfcjdmjkO3eJZZQRj9MEVIo+YbhEY9Fm3lVYAgagDhcQZW02E1Ma652Yp/jdb7K8pQ/vz/YcNMKYU9qSyBBrtyo6Z6LYHVYmOuQI4JrAZnyh/kza28vw8960s48tWDFnY62LiB7MCAwEAAaAAMA0GCSqGSIb3DQEBCwUAA4IBAQC64Y4iLagpzAqYKMXs7Sy5TkNVZEmMhmBeUDYc/gbHRtCRCLRQxi4bv7qrdBlCeSol61fcfbqGCft86bHfGQfK8tGkmDlyQMtNH7Qf1T1tyKXW7Gi2rj8OEGGqU+wDtpczXhTpsujwn2dcz0gDXJ+tX2e8gVNUPQBh4/f7NGawv0qohqcoPhQKENfBmpe6rnHjtBx35oLImpXK8CuGdtvguJKUw4n+HEOGM2OujmN1bJClmrrCdlhv/oa5r045TGpgBhUR6SFlqFyn4N4a4zXsqDL7+Md/+np1pkWZ1YGIjorjm8/2JrFhskAYxYItqS+lxS9lE86Lk/EgS+Q8HezF",
+cauth-container  |   "method": "signCSR"
+cauth-container  | }
+cauth-container  | signCSR method invoked
+cauth-container  | Client disconnected
+cauth-container  | Client connected: /172.20.0.12:47706
+cauth-container  | Received JSON: {
+sp-container     | Waiting for CAuth to start...
+sp-container     | 
+sp-container     | === Service Provider Starting ===
+sp-container     | No existing certificate found, enrolling with CAuth...
+sp-container     | Step 1: Generating RSA key pair...
+sp-container     | Key pair generated successfully
+sp-container     | 
+sp-container     | Step 2: Creating Certificate Signing Request (CSR)...
+sp-container     | CSR created successfully
+co-container     | Waiting for all services to start...
+co-container     | 
+co-container     | === Car Owner Starting ===
+sp-container     | 
+ho-container     | Waiting for CAuth and SP to start...
+ho-container     | 
+ho-container     | === Home Owner Starting ===
+ho-container     | No existing certificate found, enrolling with CAuth...
+ho-container     | Step 1: Generating RSA key pair...
+ho-container     | Key pair generated successfully
+ho-container     | 
+ho-container     | Step 2: Creating Certificate Signing Request (CSR)...
+ho-container     | CSR created successfully
+ho-container     | 
+ho-container     | Step 3: Connecting to CAuth server...
+ho-container     | Connected to CAuth at 172.20.0.10:8443
+ho-container     | Sending CSR to CAuth...
+ho-container     | Received response from CAuth
+ho-container     | Certificate received from CAuth
+co-container     | No existing certificate found, enrolling with CAuth...
+co-container     | Step 1: Generating RSA key pair...
+sp-container     | Step 3: Connecting to CAuth server...
+sp-container     | Connected to CAuth at 172.20.0.10:8443
+co-container     | Key pair generated successfully
+co-container     | 
+co-container     | Step 2: Creating Certificate Signing Request (CSR)...
+cauth-container  |   "csr": "MIICjTCCAXUCAQAwSDEgMB4GA1UEAwwXSG9tZU93bmVyLTE3NjUzOTkzMjQ4NjYxFzAVBgNVBAoMDlBhcmtpbmcgU3lzdGVtMQswCQYDVQQGEwJCRTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMJ73F0svw71WZGQZcgO5Xc+i3c2UPGM3BOgtwHAlnVPpV7pboAxJn8OHBwEu/7nJpAEJhKESEOEFAQK1UaVMf+r1KYYGpn1e2g5jQ+Cj46oS13xX7z/o5JXp16EczHK7TZwJWbXzRyRYjOwYfu8oWlVapSRnrWtrAZw2uQZcn1C1Op9PLRCaJc6lnibnaH/UhL/BigQ5jdvK4I1IJ6EY+PufawQRXB7sUMWGJUqJ1qrmHctrflsGVZS0qq0ljciIFudsrlk1wkET6fzPVWzHb/NdwssHUNjMXHM/UeIa3xTJa3tRozwxftC+e7lOU6KfBI4Li2gKxBAw4uNIolszXECAwEAAaAAMA0GCSqGSIb3DQEBCwUAA4IBAQCFwpv8vflmxFqc/abmpZQQrJpcIUwoDk5aZvQbQIEQn0UyX8BJyoR0kvUH8ekPLTuLgfVbrp4YsvoIly1AYvf4cMVrMG+VQy2C+PGNgPys315vf5i3Nj5r5HLwKR8ZxILzWjGCx4EqvynCw9XVLBXIwU9kWDuLVq9b/2Qz1aiWVaUAM6Nd9Ehj5yoMVNTbmmQODDCvkG9L26i4FoOF/80rNnda5qmO1cdpjFsVopVfl6wCkiQQvmrcCryxHGJSpbgXUUmvQesSuN+q9yHcD/dYIhNXEacPqKVqEsqYE1TD3Omf6MjqLpcyymrHKAbgDdePTVXgG+9dDjdO8H7GHBdj",
+cauth-container  |   "method": "signCSR"
+cauth-container  | }
+cauth-container  | signCSR method invoked
+ho-container     | 
+ho-container     | Step 4: Storing certificate and private key...
+ho-container     | Storing end-entity certificate only
+ho-container     |   Subject: C=BE,O=Parking System,CN=HomeOwner-1765399324866
+ho-container     | Certificate stored in ./ho_keystore.p12
+ho-container     | Credentials stored in ./ho_keystore.p12
+ho-container     | 
+ho-container     | === Certificate Ready ===
+ho-container     | Subject: C=BE,O=Parking System,CN=HomeOwner-1765399324866
+ho-container     | Valid from: Wed Dec 10 20:42:05 UTC 2025
+ho-container     | Valid until: Sat Dec 08 20:42:05 UTC 2035
+ho-container     | Issuer: C=BE,O=Private Parking,CN=172.20.0.10
+ho-container     | 
+ho-container     | === Starting HO Server ===
+ho-container     | HO Server started on port 8445
+ho-container     | Available parking spots: 5
+ho-container     | Waiting for Car Owners...
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+ho-container     | === CarOwner-1765399329196 Connected ===
+ho-container     | Client address: /172.20.0.13:58404
+ho-container     | Client certificate: C=BE,O=Parking System,CN=CarOwner-1765399329196
+ho-container     | 
+ho-container     | Received from CarOwner-1765399329196: {"method": "listSpots"}
+ho-container     | Sent response: {
+ho-container     |   "spots": [
+co-container     | CSR created successfully
+co-container     | 
+ho-container     |     {
+ho-container     |       "price": 5,
+ho-container     |       "id": "A1"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 10,
+ho-container     |       "id": "B2"
+co-container     | Step 3: Connecting to CAuth server...
+co-container     | Connected to CAuth at 172.20.0.10:8443
+co-container     | Sending CSR to CAuth...
+sp-container     | Sending CSR to CAuth...
+sp-container     | Received response from CAuth
+sp-container     | Received CAUTH certificate from CAuth.
+sp-container     | Certificate signed by CAuth!
+sp-container     | Certificate received from CAuth
+sp-container     | 
+sp-container     | Step 4: Storing certificate and private key...
+sp-container     | Storing end-entity certificate only
+sp-container     |   Subject: C=BE,O=Parking System,CN=ServiceProvider-1765399321600
+sp-container     | Certificate stored in ./sp_keystore.p12
+sp-container     | Credentials stored in ./sp_keystore.p12
+co-container     | Received response from CAuth
+co-container     | Certificate received from CAuth
+co-container     | 
+co-container     | Step 4: Storing certificate and private key...
+co-container     | Storing end-entity certificate only
+cauth-container  | Client disconnected
+cauth-container  | Client connected: /172.20.0.13:60586
+cauth-container  | Received JSON: {
+cauth-container  |   "csr": "MIICjDCCAXQCAQAwRzEfMB0GA1UEAwwWQ2FyT3duZXItMTc2NTM5OTMyOTE5NjEXMBUGA1UECgwOUGFya2luZyBTeXN0ZW0xCzAJBgNVBAYTAkJFMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAufMrGoiQZBddsAwhlk02dLUvb0Dh+rA7mPGIczqTdWs1t7iB0mzQRCHvzeF8Tt0AfC7TwlYGCAvX9iAM5RrY8fiCNfmDs99U0FE3pB2/sJMf6uDM/BDP6VUPU0r71xQRSBAdVvJcYQ1RKTRR1Gdit/2Xcp/7C3/4jHD1QqUOp5HbbNKt3je3BMOPtYW4YWVNxMs5U8YHd+S+WUzsDgfa0c93DFgNIy9+GGJSje24hABoD8hTqlilm5U6QiDwQIAgpXv41g3bLzWlCWiFTMCwvna6SlqrWpgwBNU4XwmGcZXuL9XOOoxRxghjQJ0mxKqC+L+QJ6W/ZKW+qTfTc59QtwIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAH9lgeIoJ+PgHMcbXYQ70tyvb5QIeogM4fsVoGBmz99IMJsmdnbRb/H9wQO7ohyphLZu8a5fNNmJU9pV/cpKQn70WKqO9Fi/B33jVNP/CnCtjSVI82qIx53i0G1m2pfzNw+taA6AQAob2qtemW0RYor190f1610WjHUxgGrOeKurZu0rL8yxrbfJxmU2Gj4fECS9R8z44snSByL2RvY6WmbB0fNQ+EsTOo6W2BxQr6kT7HanCSH9fVKLBJRDrS0qqBqf0vkZpsxrRxUwmR3NLYDzS1FKwjrQftVn6+hFa8m4o/wmhrCiPrw9HKTT6BzRUBXnWlCX49JzxtTwhIcZD5g=",
+cauth-container  |   "method": "signCSR"
+cauth-container  | }
+cauth-container  | signCSR method invoked
+cauth-container  | Client disconnected
+sp-container     | 
+sp-container     | === Certificate Ready ===
+sp-container     | Subject: C=BE,O=Parking System,CN=ServiceProvider-1765399321600
+sp-container     | Valid from: Wed Dec 10 20:42:02 UTC 2025
+sp-container     | Valid until: Sat Dec 08 20:42:02 UTC 2035
+sp-container     | Issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | 
+sp-container     | === Starting SP Server ===
+sp-container     | SP Server started on port 8444
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 5,
+co-container     |   Subject: C=BE,O=Parking System,CN=CarOwner-1765399329196
+co-container     | Certificate stored in ./co_keystore.p12
+co-container     | Credentials stored in ./co_keystore.p12
+co-container     | 
+co-container     | === Certificate Ready ===
+co-container     | Subject: C=BE,O=Parking System,CN=CarOwner-1765399329196
+co-container     | Valid from: Wed Dec 10 20:42:09 UTC 2025
+co-container     | Valid until: Sat Dec 08 20:42:09 UTC 2035
+co-container     | Issuer: C=BE,O=Private Parking,CN=172.20.0.10
+ho-container     |       "id": "A2"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 20,
+sp-container     | Waiting for inbound connections...
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === CarOwner-1765399329196 Connected ===
+sp-container     | Client address: /172.20.0.13:46420
+sp-container     | Client certificate: C=BE,O=Parking System,CN=CarOwner-1765399329196
+co-container     | 
+co-container     | === Starting Test Scenarios ===
+co-container     | 
+ho-container     |       "id": "VIP1"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 10,
+ho-container     |       "id": "B1"
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from CarOwner-1765399329196: {
+sp-container     |   "method": "requestTokens",
+sp-container     |   "count": 3
+sp-container     | }
+sp-container     | Generated hash chain with 3 tokens
+sp-container     | Sent response: {
+sp-container     |   "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+ho-container     |     }
+ho-container     |   ],
+ho-container     |   "status": "success"
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765399329196 disconnected
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+co-container     | >>> SCENARIO 1: Legitimate parking reservation (POSITIVE) <<<
+co-container     | Step 1: Requesting tokens from SP...
+co-container     | ✓ Received hash chain with 3 tokens
+co-container     | ✓ Received hash chain with tokens
+co-container     | 
+co-container     | Step 2: Listing available parking spots from HO...
+co-container     | ✓ Available spots: 5
+co-container     |   - A1: €5.0
+co-container     |   - B2: €10.0
+co-container     |   - A2: €5.0
+co-container     |   - VIP1: €20.0
+co-container     |   - B1: €10.0
+co-container     | 
+co-container     | Step 3: Reserving parking spot with valid token...
+co-container     | ✓ SCENARIO 1 PASSED: Successfully reserved spot A1
+sp-container     |   "x": 3,
+sp-container     |   "tokens": [
+sp-container     |     {
+sp-container     |       "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+sp-container     |       "index": 1,
+co-container     | 
+co-container     | >>> SCENARIO 2: Attempt to reuse spent token (NEGATIVE) <<<
+co-container     | Attempting to spend the same tokens again...
+co-container     | ✗ HO rejected reservation: Invalid or already spent token
+co-container     | ✓ SCENARIO 2 PASSED: Double-spend correctly rejected
+co-container     | 
+co-container     | >>> SCENARIO 3: Attempt to use tampered token (NEGATIVE) <<<
+co-container     | Tampering with a valid hash chain...
+co-container     | ✗ HO rejected reservation: Invalid or already spent token
+co-container     | ✓ SCENARIO 3 PASSED: Tampered token correctly rejected
+ho-container     | === CarOwner-1765399329196 Connected ===
+ho-container     | Client address: /172.20.0.13:58408
+ho-container     | Client certificate: C=BE,O=Parking System,CN=CarOwner-1765399329196
+ho-container     | 
+ho-container     | Received from CarOwner-1765399329196: {
+ho-container     |   "method": "reserveSpot",
+ho-container     |   "spotId": "A1",
+co-container     | 
+co-container     | >>> SCENARIO 4: Attempt to use forged token (NEGATIVE) <<<
+co-container     | Creating completely forged hash chain...
+co-container     | ✗ HO rejected reservation: Invalid or already spent token
+co-container     | ✓ SCENARIO 4 PASSED: Forged chain correctly rejected
+co-container     | 
+co-container     | === All Scenarios Complete ===
+sp-container     |       "hashValue": "M5W+pBH74I2hSVEpxfxP0tH2t2J6Ytk8IfiLF+n/Rj0="
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+sp-container     |       "index": 2,
+sp-container     |       "hashValue": "6qjbtPETC1YDBhmhc7KormUScg4GJhGbJFKPM/4c+Yo="
+sp-container     |     },
+sp-container     |     {
+sp-container     |       "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+sp-container     |       "index": 3,
+sp-container     |       "hashValue": "kDmUeJ6sFR450nNQJFqsS3+KdxTz7IyvtGcDVYESBQM="
+sp-container     |     }
+ho-container     |   "token": {
+ho-container     |     "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+ho-container     |     "x": 3,
+ho-container     |     "y": 1,
+ho-container     |     "remainingZ": 3,
+ho-container     |     "spendTokens": [{
+ho-container     |       "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+ho-container     |       "index": 3,
+ho-container     |       "hashValue": "kDmUeJ6sFR450nNQJFqsS3+KdxTz7IyvtGcDVYESBQM="
+ho-container     |     }],
+ho-container     |     "signatureOnHx": "rirajjMDhfOJEtaW/KHYu5GKBYOZxK1Yuf3v1GAzTowMOYqXzYlq48aeogoZ59vzrHJp7su5nVADz6stLXeqUtYaEmAhmnZBqB+WgeZgPrYBaXMyEZMNOi8Hdj+dW75TiN7lw9waAoklj0Xf2LVPjinHPZ/a/bsrnNg11YE2xBQHebT5ILjr5pnmOMW2kVB/BZrpx9pO3nZtLCgAJCx4ZuMP7jC7FFmh2UaIlQvsb1yUUYYWr3OEzim/GuU4hsh6KBYvovCB5YPwPNSNUNqdb+duyYK1kgWiQoPHVRZlK9Yp7u8Y/gvglh9PxapVWslvCvaVzb23ILoW8PUWYa9guQ=="
+ho-container     |   }
+ho-container     | }
+sp-container     |   ],
+sp-container     |   "status": "success",
+sp-container     |   "signatureOnHx": "rirajjMDhfOJEtaW/KHYu5GKBYOZxK1Yuf3v1GAzTowMOYqXzYlq48aeogoZ59vzrHJp7su5nVADz6stLXeqUtYaEmAhmnZBqB+WgeZgPrYBaXMyEZMNOi8Hdj+dW75TiN7lw9waAoklj0Xf2LVPjinHPZ/a/bsrnNg11YE2xBQHebT5ILjr5pnmOMW2kVB/BZrpx9pO3nZtLCgAJCx4ZuMP7jC7FFmh2UaIlQvsb1yUUYYWr3OEzim/GuU4hsh6KBYvovCB5YPwPNSNUNqdb+duyYK1kgWiQoPHVRZlK9Yp7u8Y/gvglh9PxapVWslvCvaVzb23ILoW8PUWYa9guQ=="
+sp-container     | }
+sp-container     | 
+sp-container     | CarOwner-1765399329196 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === HomeOwner-1765399324866 Connected ===
+sp-container     | Client address: /172.20.0.12:34620
+sp-container     | Client certificate: C=BE,O=Parking System,CN=HomeOwner-1765399324866
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from HomeOwner-1765399324866: {
+sp-container     |   "method": "verifyToken",
+sp-container     |   "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+sp-container     |   "x": 3,
+sp-container     |   "y": 1,
+sp-container     |   "remainingZ": 3,
+sp-container     |   "spendTokens": [{
+sp-container     |     "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+sp-container     |     "index": 3,
+sp-container     |     "hashValue": "kDmUeJ6sFR450nNQJFqsS3+KdxTz7IyvtGcDVYESBQM="
+sp-container     |   }],
+sp-container     |   "signatureOnHx": "rirajjMDhfOJEtaW/KHYu5GKBYOZxK1Yuf3v1GAzTowMOYqXzYlq48aeogoZ59vzrHJp7su5nVADz6stLXeqUtYaEmAhmnZBqB+WgeZgPrYBaXMyEZMNOi8Hdj+dW75TiN7lw9waAoklj0Xf2LVPjinHPZ/a/bsrnNg11YE2xBQHebT5ILjr5pnmOMW2kVB/BZrpx9pO3nZtLCgAJCx4ZuMP7jC7FFmh2UaIlQvsb1yUUYYWr3OEzim/GuU4hsh6KBYvovCB5YPwPNSNUNqdb+duyYK1kgWiQoPHVRZlK9Yp7u8Y/gvglh9PxapVWslvCvaVzb23ILoW8PUWYa9guQ=="
+sp-container     | }
+sp-container     | ✓ Token verification successful for chain d5fe2813-e740-456d-82bc-76a8fcda7860
+sp-container     | Sent response: {"status": "valid"}
+sp-container     | 
+sp-container     | HomeOwner-1765399324866 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === HomeOwner-1765399324866 Connected ===
+sp-container     | Client address: /172.20.0.12:34626
+sp-container     | Client certificate: C=BE,O=Parking System,CN=HomeOwner-1765399324866
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from HomeOwner-1765399324866: {
+sp-container     |   "method": "verifyToken",
+sp-container     |   "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+sp-container     |   "x": 3,
+sp-container     |   "y": 1,
+sp-container     |   "remainingZ": 2,
+sp-container     |   "spendTokens": [{
+sp-container     |     "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+sp-container     |     "index": 2,
+sp-container     |     "hashValue": "6qjbtPETC1YDBhmhc7KormUScg4GJhGbJFKPM/4c+Yo="
+sp-container     |   }],
+sp-container     |   "signatureOnHx": "rirajjMDhfOJEtaW/KHYu5GKBYOZxK1Yuf3v1GAzTowMOYqXzYlq48aeogoZ59vzrHJp7su5nVADz6stLXeqUtYaEmAhmnZBqB+WgeZgPrYBaXMyEZMNOi8Hdj+dW75TiN7lw9waAoklj0Xf2LVPjinHPZ/a/bsrnNg11YE2xBQHebT5ILjr5pnmOMW2kVB/BZrpx9pO3nZtLCgAJCx4ZuMP7jC7FFmh2UaIlQvsb1yUUYYWr3OEzim/GuU4hsh6KBYvovCB5YPwPNSNUNqdb+duyYK1kgWiQoPHVRZlK9Yp7u8Y/gvglh9PxapVWslvCvaVzb23ILoW8PUWYa9guQ=="
+sp-container     | }
+sp-container     | ✗ DOUBLE SPEND DETECTED: Chain d5fe2813-e740-456d-82bc-76a8fcda7860 reused
+sp-container     | Sent response: {
+sp-container     |   "message": "Double spending detected",
+sp-container     |   "status": "doublespend"
+sp-container     | }
+sp-container     | 
+sp-container     | HomeOwner-1765399324866 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === HomeOwner-1765399324866 Connected ===
+sp-container     | Client address: /172.20.0.12:34634
+sp-container     | Client certificate: C=BE,O=Parking System,CN=HomeOwner-1765399324866
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from HomeOwner-1765399324866: {
+sp-container     |   "method": "verifyToken",
+sp-container     |   "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+sp-container     |   "x": 3,
+sp-container     |   "y": 1,
+sp-container     |   "remainingZ": 2,
+sp-container     |   "spendTokens": [{
+sp-container     |     "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+sp-container     |     "index": 2,
+sp-container     |     "hashValue": "6qjbtPETC1YDBhmhc7KormUScg4GJhGbJFKPM/4c+Yo="
+sp-container     |   }],
+sp-container     |   "signatureOnHx": "rirajjMDhfOJEtaW/KHYu5GKBYOZxK1Yuf3v1GAzTowMOYqXzYlq48aeogoZ59vzrHJp7su5nVADz6stLXeqUtYaEmAhmnZBqB+WgeZgPrYBaXMyEZMNOi8Hdj+dW75TiN7lw9waAoklj0Xf2LVPjinHPZ/a/bsrnNg11YE2xBQHebT5ILjr5pnmOMW2kVB/BZrpx9pO3nZtLCgAJCx4ZuMP7jC7FFmh2UaIlQvsb1yUUYYWr3OEzim/GuU4hsh6KBYvovCB5YPwPNSNUNqdb+duyYK1kgWiQoPHVRZlK9Yp7u8Y/gvglh9PxapVWslvCvaVzb23ILoW8PUWYa9guQ=="
+sp-container     | }
+sp-container     | ✗ DOUBLE SPEND DETECTED: Chain d5fe2813-e740-456d-82bc-76a8fcda7860 reused
+sp-container     | Sent response: {
+sp-container     |   "message": "Double spending detected",
+sp-container     |   "status": "doublespend"
+sp-container     | }
+sp-container     | 
+sp-container     | HomeOwner-1765399324866 disconnected
+sp-container     | 
+sp-container     | === Inbound Connection ===
+sp-container     | 
+sp-container     | === HomeOwner-1765399324866 Connected ===
+sp-container     | Client address: /172.20.0.12:52274
+sp-container     | Client certificate: C=BE,O=Parking System,CN=HomeOwner-1765399324866
+sp-container     | Certificate issuer: C=BE,O=Private Parking,CN=172.20.0.10
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+ho-container     | ✓ Local hash chain verification passed
+ho-container     | ✓ SP verified token - double-spend check passed
+ho-container     | ✓ Token verified, spot A1 reserved for CarOwner-1765399329196
+ho-container     | Sent response: {
+ho-container     |   "message": "Spot A1 reserved successfully",
+ho-container     |   "status": "success"
+sp-container     | Protocol: TLSv1.3
+sp-container     | 
+sp-container     | Received from HomeOwner-1765399324866: {
+sp-container     |   "method": "verifyToken",
+sp-container     |   "chainId": "499e06ea-841e-4365-a68a-12fadcd70b72",
+sp-container     |   "x": 5,
+sp-container     |   "y": 1,
+sp-container     |   "remainingZ": 5,
+sp-container     |   "spendTokens": [],
+sp-container     |   "signatureOnHx": "Rk9SR0VEX1NJR05BVFVSRQ=="
+sp-container     | }
+sp-container     | Sent response: {
+sp-container     |   "message": "Unknown chain ID or chain not found",
+sp-container     |   "status": "invalid"
+sp-container     | }
+sp-container     | 
+sp-container     | HomeOwner-1765399324866 disconnected
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765399329196 disconnected
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+ho-container     | === CarOwner-1765399329196 Connected ===
+ho-container     | Client address: /172.20.0.13:58410
+ho-container     | Client certificate: C=BE,O=Parking System,CN=CarOwner-1765399329196
+ho-container     | 
+ho-container     | Received from CarOwner-1765399329196: {"method": "listSpots"}
+ho-container     | Sent response: {
+ho-container     |   "spots": [
+ho-container     |     {
+ho-container     |       "price": 10,
+ho-container     |       "id": "B2"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 5,
+ho-container     |       "id": "A2"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 20,
+ho-container     |       "id": "VIP1"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 10,
+ho-container     |       "id": "B1"
+ho-container     |     }
+ho-container     |   ],
+ho-container     |   "status": "success"
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765399329196 disconnected
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+ho-container     | === CarOwner-1765399329196 Connected ===
+ho-container     | Client address: /172.20.0.13:58424
+ho-container     | Client certificate: C=BE,O=Parking System,CN=CarOwner-1765399329196
+ho-container     | 
+ho-container     | Received from CarOwner-1765399329196: {
+ho-container     |   "method": "reserveSpot",
+ho-container     |   "spotId": "B2",
+ho-container     |   "token": {
+ho-container     |     "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+ho-container     |     "x": 3,
+ho-container     |     "y": 1,
+ho-container     |     "remainingZ": 2,
+ho-container     |     "spendTokens": [{
+ho-container     |       "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+ho-container     |       "index": 2,
+ho-container     |       "hashValue": "6qjbtPETC1YDBhmhc7KormUScg4GJhGbJFKPM/4c+Yo="
+ho-container     |     }],
+ho-container     |     "signatureOnHx": "rirajjMDhfOJEtaW/KHYu5GKBYOZxK1Yuf3v1GAzTowMOYqXzYlq48aeogoZ59vzrHJp7su5nVADz6stLXeqUtYaEmAhmnZBqB+WgeZgPrYBaXMyEZMNOi8Hdj+dW75TiN7lw9waAoklj0Xf2LVPjinHPZ/a/bsrnNg11YE2xBQHebT5ILjr5pnmOMW2kVB/BZrpx9pO3nZtLCgAJCx4ZuMP7jC7FFmh2UaIlQvsb1yUUYYWr3OEzim/GuU4hsh6KBYvovCB5YPwPNSNUNqdb+duyYK1kgWiQoPHVRZlK9Yp7u8Y/gvglh9PxapVWslvCvaVzb23ILoW8PUWYa9guQ=="
+ho-container     |   }
+ho-container     | }
+ho-container     | ✓ Local hash chain verification passed
+ho-container     | ✗ Double-spend detected by SP
+ho-container     | ✗ Token verification failed for CarOwner-1765399329196
+ho-container     | Sent response: {
+ho-container     |   "message": "Invalid or already spent token",
+ho-container     |   "status": "error"
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765399329196 disconnected
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+ho-container     | === CarOwner-1765399329196 Connected ===
+ho-container     | Client address: /172.20.0.13:58436
+ho-container     | Client certificate: C=BE,O=Parking System,CN=CarOwner-1765399329196
+ho-container     | 
+ho-container     | Received from CarOwner-1765399329196: {"method": "listSpots"}
+ho-container     | Sent response: {
+ho-container     |   "spots": [
+ho-container     |     {
+ho-container     |       "price": 10,
+ho-container     |       "id": "B2"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 5,
+ho-container     |       "id": "A2"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 20,
+ho-container     |       "id": "VIP1"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 10,
+ho-container     |       "id": "B1"
+ho-container     |     }
+ho-container     |   ],
+ho-container     |   "status": "success"
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765399329196 disconnected
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+ho-container     | === CarOwner-1765399329196 Connected ===
+ho-container     | Client address: /172.20.0.13:58446
+ho-container     | Client certificate: C=BE,O=Parking System,CN=CarOwner-1765399329196
+ho-container     | 
+ho-container     | Received from CarOwner-1765399329196: {
+ho-container     |   "method": "reserveSpot",
+ho-container     |   "spotId": "A2",
+ho-container     |   "token": {
+ho-container     |     "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+ho-container     |     "x": 3,
+ho-container     |     "y": 1,
+ho-container     |     "remainingZ": 2,
+ho-container     |     "spendTokens": [{
+ho-container     |       "chainId": "d5fe2813-e740-456d-82bc-76a8fcda7860",
+ho-container     |       "index": 2,
+ho-container     |       "hashValue": "6qjbtPETC1YDBhmhc7KormUScg4GJhGbJFKPM/4c+Yo="
+ho-container     |     }],
+ho-container     |     "signatureOnHx": "rirajjMDhfOJEtaW/KHYu5GKBYOZxK1Yuf3v1GAzTowMOYqXzYlq48aeogoZ59vzrHJp7su5nVADz6stLXeqUtYaEmAhmnZBqB+WgeZgPrYBaXMyEZMNOi8Hdj+dW75TiN7lw9waAoklj0Xf2LVPjinHPZ/a/bsrnNg11YE2xBQHebT5ILjr5pnmOMW2kVB/BZrpx9pO3nZtLCgAJCx4ZuMP7jC7FFmh2UaIlQvsb1yUUYYWr3OEzim/GuU4hsh6KBYvovCB5YPwPNSNUNqdb+duyYK1kgWiQoPHVRZlK9Yp7u8Y/gvglh9PxapVWslvCvaVzb23ILoW8PUWYa9guQ=="
+ho-container     |   }
+ho-container     | }
+ho-container     | ✓ Local hash chain verification passed
+ho-container     | ✗ Double-spend detected by SP
+ho-container     | ✗ Token verification failed for CarOwner-1765399329196
+ho-container     | Sent response: {
+ho-container     |   "message": "Invalid or already spent token",
+ho-container     |   "status": "error"
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765399329196 disconnected
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+ho-container     | === CarOwner-1765399329196 Connected ===
+ho-container     | Client address: /172.20.0.13:54006
+ho-container     | Client certificate: C=BE,O=Parking System,CN=CarOwner-1765399329196
+ho-container     | 
+ho-container     | Received from CarOwner-1765399329196: {"method": "listSpots"}
+ho-container     | Sent response: {
+ho-container     |   "spots": [
+ho-container     |     {
+ho-container     |       "price": 10,
+ho-container     |       "id": "B2"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 5,
+ho-container     |       "id": "A2"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 20,
+ho-container     |       "id": "VIP1"
+ho-container     |     },
+ho-container     |     {
+ho-container     |       "price": 10,
+ho-container     |       "id": "B1"
+ho-container     |     }
+ho-container     |   ],
+ho-container     |   "status": "success"
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765399329196 disconnected
+ho-container     | 
+ho-container     | === Inbound Connection ===
+ho-container     | 
+ho-container     | === CarOwner-1765399329196 Connected ===
+ho-container     | Client address: /172.20.0.13:54016
+ho-container     | Client certificate: C=BE,O=Parking System,CN=CarOwner-1765399329196
+ho-container     | 
+ho-container     | Received from CarOwner-1765399329196: {
+ho-container     |   "method": "reserveSpot",
+ho-container     |   "spotId": "VIP1",
+ho-container     |   "token": {
+ho-container     |     "chainId": "499e06ea-841e-4365-a68a-12fadcd70b72",
+ho-container     |     "x": 5,
+ho-container     |     "y": 1,
+ho-container     |     "remainingZ": 5,
+ho-container     |     "spendTokens": [],
+ho-container     |     "signatureOnHx": "Rk9SR0VEX1NJR05BVFVSRQ=="
+ho-container     |   }
+ho-container     | }
+ho-container     | ✓ Local hash chain verification passed
+ho-container     | ✗ Token verification failed: Unknown chain ID or chain not found
+ho-container     | ✗ Token verification failed for CarOwner-1765399329196
+ho-container     | Sent response: {
+ho-container     |   "message": "Invalid or already spent token",
+ho-container     |   "status": "error"
+ho-container     | }
+ho-container     | 
+ho-container     | CarOwner-1765399329196 disconnected
