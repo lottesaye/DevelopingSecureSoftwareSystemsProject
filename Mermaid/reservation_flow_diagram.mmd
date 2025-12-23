@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant CO as CarOwner
+    participant HO as HomeOwner
+    participant SP as ServiceProvider
+
+    CO->>SP: listAvailableSpots(location)
+    SP-->>CO: aggregated spots (HO registry)
+
+    CO->>HO: reserveSpot(spotId, tokenPayload)
+    HO->>HO: local verify hash-chain continuity and recompute Hx
+
+    HO->>SP: verifyToken(chainId, spendTokens, signatureOnHx, x, remainingZ)
+    SP->>SP: verify signature on Hx and check issuedTokens (lowestUnusedIndex)
+    SP-->>HO: status (valid | doublespend | invalid)
+
+    alt valid
+        HO-->>CO: reservation confirmation + ackSignature
+        HO->>SP: updateSpotAvailability(spotId, available=false)
+        SP-->>HO: ack
+    else invalid
+        HO-->>CO: reservation rejected (reason)
+    end

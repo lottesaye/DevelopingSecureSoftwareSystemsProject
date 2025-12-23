@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant CO as CarOwner
+    participant SP as ServiceProvider
+
+    CO->>SP: requestTokens(count)
+    SP->>SP: generate random seed s
+    SP->>SP: compute hash chain H(s), H2(s),..., Hx(s)
+    SP->>SP: sign Hx with SP private key -> signatureOnHx
+    SP-->>CO: return chainId, x, signatureOnHx, tokens[] (hashes)
+
+    Note over CO: CO stores chain in wallet
+    Note over SP: SP stores chainId state for double-spend checks

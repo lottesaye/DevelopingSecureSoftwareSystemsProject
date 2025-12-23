@@ -1,0 +1,43 @@
+sequenceDiagram
+    participant CO as CarOwner (CO)
+    participant HO as HomeOwner (HO)
+    participant SP as ServiceProvider (SP)
+    participant CA as CAuth (CAUTH)
+
+    
+    %% Enrollment (CSR exchange)
+    CO->>CA: Generate CSR and send signCSR request
+    CA-->>CO: Return certificate (base64)
+
+    HO->>CA: Generate CSR and send signCSR request
+    CA-->>HO: Return certificate (base64)
+
+    SP->>CA: Generate CSR and send signCSR request
+    CA-->>SP: Return certificate (base64)
+
+    %% HO advertises availability to SP
+    HO->>SP: registerAvailability(spots, hoCertificate)
+    SP-->>HO: ack
+
+    %% Token issuance and discovery
+    CO->>SP: requestTokens(count)
+    SP-->>CO: return chainId, x, signatureOnHx, tokens[]
+
+    CO->>SP: listAvailableSpots(location)
+    SP-->>CO: aggregated spots (from HO registry)
+
+    %% Reservation (token spending)
+    CO->>HO: reserveSpot(spotId, tokenPayload)
+    HO->>HO: local hash-chain continuity + recompute Hx
+
+    HO->>SP: verifyToken(chainId, spendTokens, signatureOnHx, x, remainingZ)
+    SP->>SP: verify signature on Hx and check issuedTokens for double-spend
+    SP-->>HO: status (valid | doublespend | invalid)
+
+    alt status == valid
+        HO-->>CO: reservation confirmation + ackSignature
+        HO->>SP: updateSpotAvailability(spotId, available=false)
+        SP-->>HO: ack
+    else status == doublespend or invalid
+        HO-->>CO: reservation rejected (reason)
+    end

@@ -1,0 +1,19 @@
+classDiagram
+    class ReserveRequest {
+        +String spotId
+        +TokenPayload token
+        +String timeslot
+        +String location
+        +int tokensRequired
+    }
+
+    class TokenPayload {
+        +String chainId
+        +int x
+        +int y
+        +int remainingZ
+        +String signatureOnHx
+        +Token[] spendTokens
+    }
+
+    ReserveRequest --> TokenPayload : includes

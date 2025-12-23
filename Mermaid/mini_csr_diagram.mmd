@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant Client as CO/HO/SP
+    participant CA as CAuth
+
+    Client->>CA: create CSR (PKCS#10), base64-encode, send signCSR
+    CA-->>Client: return certificate (base64) + caCertificate
+
+    Note over Client: store private key + end-entity cert in keystore

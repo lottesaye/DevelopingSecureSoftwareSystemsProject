@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant CO1 as CarOwner A
+    participant CO2 as CarOwner B
+    participant HO as HomeOwner
+    participant SP as ServiceProvider
+
+    CO1->>HO: reserveSpot with tokens from chain C
+    HO->>SP: verifyToken(chainId=C, spendTokens)
+    SP-->>HO: status = valid
+    HO-->>CO1: confirmed
+
+    CO2->>HO: (later) reserveSpot reusing same tokens from chain C
+    HO->>SP: verifyToken(chainId=C, spendTokens)
+    SP->>SP: sees overlap with lowestUnusedIndex -> detect doublespend
+    SP-->>HO: status = doublespend
+    HO-->>CO2: rejected (double-spend detected)
+
+    Note over SP: SP tracks `issuedTokens[chainId].lowestUnusedIndex` to detect reuse
