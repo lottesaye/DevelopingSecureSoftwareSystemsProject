@@ -17,6 +17,27 @@ import javax.net.ssl.SSLServerSocketFactory;
 import javax.net.ssl.SSLSocket;
 
 import org.json.JSONObject;
+import java.math.BigInteger;
+import java.security.PrivateKey;
+import java.security.PublicKey;
+import java.security.SecureRandom;
+import java.security.cert.Certificate;
+import java.security.cert.X509Certificate;
+import java.util.Date;
+
+import org.bouncycastle.asn1.x500.X500Name;
+import org.bouncycastle.cert.X509v3CertificateBuilder;
+import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter;
+import org.bouncycastle.cert.jcajce.JcaX509v3CertificateBuilder;
+import org.bouncycastle.operator.ContentSigner;
+import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
+import org.bouncycastle.pkcs.PKCS10CertificationRequest;
+import org.bouncycastle.pkcs.jcajce.JcaPKCS10CertificationRequest;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import org.bouncycastle.asn1.x509.BasicConstraints;
+import org.bouncycastle.asn1.x509.KeyUsage;
+import org.bouncycastle.asn1.x509.Extension;
+import org.bouncycastle.asn1.x509.ExtensionsGenerator;
 
 public class Main {
     private static final int PORT = 8443;
@@ -104,6 +125,80 @@ public class Main {
                                 responseJson.put("response", "Test method executed");
                                 writer.write(responseJson.toString() + "\n");
                                 writer.flush();
+                            }
+                            case "signCSR" -> {
+                                System.out.println("signCSR method invoked");
+                                try {
+                                    String csrB64 = jsonRequest.getString("csr");
+                                    byte[] csrBytes = java.util.Base64.getDecoder().decode(csrB64);
+                                    PKCS10CertificationRequest csr = new PKCS10CertificationRequest(csrBytes);
+
+                                    // Issuer = CAUTH server certificate (intermediate CA)
+                                    X509Certificate cauthCert = (X509Certificate) keyStore.getCertificate("cauth_server");
+                                    X509Certificate rootCert = (X509Certificate) keyStore.getCertificate(ROOT_CA_ALIAS);
+                                    if (cauthCert == null) {
+                                        throw new RuntimeException("cauth_server certificate not found in keystore");
+                                    }
+                                    X500Name issuer = new X500Name(cauthCert.getSubjectX500Principal().getName());
+                                    X500Name subject = csr.getSubject();
+
+                                    // Get public key from CSR
+                                    PublicKey reqPub = new JcaPKCS10CertificationRequest(csr).getPublicKey();
+
+                                    // Serial and validity
+                                    BigInteger serial = new BigInteger(64, new SecureRandom());
+                                    long days = 3650L;
+                                    Date notBefore = new Date();
+                                    Date notAfter = new Date(System.currentTimeMillis() + days * 24 * 60 * 60 * 1000);
+
+                                    JcaX509v3CertificateBuilder certBuilder = new JcaX509v3CertificateBuilder(
+                                            issuer,
+                                            serial,
+                                            notBefore,
+                                            notAfter,
+                                            subject,
+                                            reqPub
+                                    );
+
+                                    // Extensions: end-entity
+                                    certBuilder.addExtension(Extension.basicConstraints, true, new BasicConstraints(false));
+                                    certBuilder.addExtension(Extension.keyUsage, true, new KeyUsage(KeyUsage.digitalSignature | KeyUsage.keyEncipherment));
+
+                                    // Get signing key of CAUTH
+                                    PrivateKey caPriv = (PrivateKey) keyStore.getKey("cauth_server", KEYSTORE_PASSWORD.toCharArray());
+                                    if (caPriv == null) {
+                                        // fallback to first private key we can find
+                                        java.util.Enumeration<String> aliases = keyStore.aliases();
+                                        while (aliases.hasMoreElements() && caPriv == null) {
+                                            String a = aliases.nextElement();
+                                            if (keyStore.isKeyEntry(a)) {
+                                                caPriv = (PrivateKey) keyStore.getKey(a, KEYSTORE_PASSWORD.toCharArray());
+                                            }
+                                        }
+                                    }
+
+                                    ContentSigner signer = new JcaContentSignerBuilder("SHA256withRSA").setProvider("BC").build(caPriv);
+                                    org.bouncycastle.cert.X509CertificateHolder holder = certBuilder.build(signer);
+                                    X509Certificate issued = new JcaX509CertificateConverter().setProvider("BC").getCertificate(holder);
+
+                                    String certOut = java.util.Base64.getEncoder().encodeToString(issued.getEncoded());
+                                    String cauthOut = java.util.Base64.getEncoder().encodeToString(cauthCert.getEncoded());
+
+                                    JSONObject responseJson = new JSONObject();
+                                    responseJson.put("response", "success");
+                                    responseJson.put("certificate", certOut);
+                                    responseJson.put("caCertificate", cauthOut);
+                                    // Note: Root cert is not needed here - it's already in client truststore
+                                    writer.write(responseJson.toString() + "\n");
+                                    writer.flush();
+                                } catch (Exception e) {
+                                    e.printStackTrace();
+                                    JSONObject responseJson = new JSONObject();
+                                    responseJson.put("response", "error");
+                                    responseJson.put("message", e.getMessage());
+                                    writer.write(responseJson.toString() + "\n");
+                                    writer.flush();
+                                }
                             }
                             default -> {
                                 System.out.println("Unknown method: " + jsonRequest.get("method"));

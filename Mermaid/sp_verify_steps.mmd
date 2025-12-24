@@ -1,0 +1,30 @@
+flowchart LR
+    A[Receive verifyToken request]
+    B{Chain exists?}
+    Z[Return status: invalid - unknown chain]
+    C[Verify hash-chain continuity locally]
+    D{Continuity ok?}
+    Z2[Return status: invalid - chain mismatch]
+    E[Recompute Hx by hashing lowest token]
+    F[Verify signatureOnHx using SP public key]
+    G{Signature valid?}
+    H[Compare lowestIndexBeingSpent vs lowestUnusedIndex]
+    I{Overlap?}
+    Y[Return status: doublespend]
+    J[Update lowestUnusedIndex and mark tokens spent]
+    K[Return status: valid]
+
+    A --> B
+    B -- No --> Z
+    B -- Yes --> C
+    C --> D
+    D -- No --> Z2
+    D -- Yes --> E
+    E --> F
+    F --> G
+    G -- No --> Z2
+    G -- Yes --> H
+    H --> I
+    I -- Yes --> Y
+    I -- No --> J
+    J --> K

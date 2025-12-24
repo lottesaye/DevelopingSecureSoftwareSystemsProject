@@ -1,0 +1,16 @@
+classDiagram
+    class Token {
+        +String chainId
+        +int index
+        +String hashValue  // base64
+    }
+
+    class Chain {
+        +String chainId
+        +int x
+        +String signatureOnHx  // base64 signature
+        +Token[] tokens
+        +int spentCount
+    }
+
+    Chain "1" o-- "*" Token : contains

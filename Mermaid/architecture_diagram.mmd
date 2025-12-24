@@ -1,0 +1,17 @@
+flowchart TD
+    A[Root CA and CAUTH] -->|issues certs| B[SP: Service Provider]
+    A -->|issues certs| C[HO: Home Owner]
+    A -->|issues certs| D[CO: Car Owner]
+
+    B -->|issues tokens| D
+    D -->|spends token| C
+    C -->|verifies with| B
+
+    subgraph network
+        B & C & D
+    end
+
+    style A fill:#f9f,stroke:#333,stroke-width:1px
+    style B fill:#9f9,stroke:#333,stroke-width:1px
+    style C fill:#9ff,stroke:#333,stroke-width:1px
+    style D fill:#ff9,stroke:#333,stroke-width:1px

@@ -1,0 +1,75 @@
+Logs highlights
+
+Source file: logs/full_logs_backup_1765408819.txt
+
+1) CA server start
+cauth-container  | TLS Server started on port 8443
+Source: logs/full_logs_backup_1765408819.txt#L3
+
+2) SP enrollment (no cert)
+sp-container     | No existing certificate found, enrolling with CAuth...
+Source: logs/full_logs_backup_1765408819.txt#L10
+
+3) HO enrollment success
+ho-container     | Certificate received from CAuth
+Source: logs/full_logs_backup_1765408819.txt#L46
+
+4) SP enrollment success
+sp-container     | Certificate received from CAuth
+Source: logs/full_logs_backup_1765408819.txt#L96
+
+5) Token issuance (3-token chain)
+sp-container     | Generated hash chain with 3 tokens
+Source: logs/full_logs_backup_1765408819.txt#L256
+
+6) Positive reservation (Scenario 1)
+co-container     | ✓ SCENARIO 1 PASSED: Successfully reserved spot A1
+Source: logs/full_logs_backup_1765408819.txt#L128
+
+7) Tampering detection (Scenario 3)
+co-container     | ✓ SCENARIO 3 PASSED: Tampered token correctly rejected
+Source: logs/full_logs_backup_1765408819.txt#L202
+
+8) Forged-chain detection (Scenario 4)
+co-container     | ✓ SCENARIO 4 PASSED: Forged chain correctly rejected
+Source: logs/full_logs_backup_1765408819.txt#L217
+
+9) Double-spend detection (SP/HO)
+ho-container     | ✗ Double-spend detected by SP
+ho-container     | ✗ Token verification failed for CarOwner-1765406976798
+Source: logs/full_logs_backup_1765408819.txt#L337-L338
+
+10) Unknown/forged chain handling
+ho-container     | ✗ Token verification failed: Unknown chain ID or chain not found
+ho-container     | ✗ Token verification failed for CarOwner-1765406976798
+Source: logs/full_logs_backup_1765408819.txt#L367-L368
+
+11) HO -> SP (registerAvailability)
+HO->SP: registerAvailability(spots, hoCertificate)
+sp-container     | "method": "registerAvailability"
+Source: logs/full_logs_backup_1765408819.txt#L174
+sp-container     | Sent response: {"status": "success"}
+Source: logs/full_logs_backup_1765408819.txt#L211
+
+12) SP -> CO (token issuance)
+SP generated and returned a token chain (example chainId below):
+sp-container     | Generated hash chain with 3 tokens
+Source: logs/full_logs_backup_1765408819.txt#L256
+sp-container     |   "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e"
+Source: logs/full_logs_backup_1765408819.txt#L258
+
+13) CO -> HO (reservation payload & verification)
+HO received `reserveSpot` with token payload (chainId + spendTokens):
+ho-container     |     "chainId": "73c2f4eb-b47a-4442-a80d-6848ebf33c0e"
+Source: logs/full_logs_backup_1765408819.txt#L324
+HO local verification:
+ho-container     | ✓ Local hash chain verification passed
+Source: logs/full_logs_backup_1765408819.txt#L336
+HO then called SP `verifyToken` and SP responded (examples in highlights above); double-spend detection shown here:
+ho-container     | ✗ Double-spend detected by SP
+Source: logs/full_logs_backup_1765408819.txt#L337
+
+14) TLS properties observed (example connection to SP)
+sp-container     | Cipher suite: TLS_AES_256_GCM_SHA384
+sp-container     | Protocol: TLSv1.3
+Source: logs/full_logs_backup_1765408819.txt#L169-L170
